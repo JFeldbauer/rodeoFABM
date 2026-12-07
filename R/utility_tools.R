@@ -106,7 +106,16 @@ build_GOTM <- function(build_dir,src_dir,fabm_file, funs_file = NULL){
 
 clone_GOTM <- function(build_dir = "build",src_dir = "gotm", newest_version = TRUE){
 
+  # check for netcdf include and lib dirs
+  nc_dirs <- tryCatch({system2(command = "nf-config",
+                               args = "--fflags",
+                               stderr = TRUE, stdout = TRUE)},
+                      error = function(e){
+                        stop("nc-config not found, missing ncdf installation?")
+                        return("")
+                      })
 
+  nc_dirs <- gsub("-I", "", nc_dirs)
   # Set original working directory
   oldwd <- getwd()
 
@@ -152,6 +161,8 @@ clone_GOTM <- function(build_dir = "build",src_dir = "gotm", newest_version = TR
 
   # build make files using cmake with correct flags for FABM and STIM
   system(paste0("cmake ",file.path("..",src_dir),
+                " -DCMAKE_POLICY_VERSION_MINIMUM=3.5",
+                " -DNetCDF_INCLUDE_DIRS=", nc_dirs,
                 " -DGOTM_USE_FABM=on -DGOTM_USE_STIM=on -DFABM_INSTITUTES=tuddhyb"))
 
   setwd(oldwd)
