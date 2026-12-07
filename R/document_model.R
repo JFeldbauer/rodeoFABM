@@ -60,6 +60,32 @@
 document_model <- function(vars, pars, pros, funs, stoi, landscape = TRUE, tex = "tex",
                            ad_col = list(), name = "", nosplit = FALSE) {
 
+  
+  if(any(c("tbl", "tbl_df") %in% class(vars))) {
+    message("converted vars from tibble to data.frame")
+    vars <- as.data.frame(vars)
+  }
+  
+  if(any(c("tbl", "tbl_df") %in% class(pars))) {
+    message("converted pars from tibble to data.frame")
+    pars <- as.data.frame(pars)
+  }
+  
+  if(any(c("tbl", "tbl_df") %in% class(funs))) {
+    message("converted funs from tibble to data.frame")
+    funs <- as.data.frame(funs)
+  }
+  
+  if(any(c("tbl", "tbl_df") %in% class(pros))) {
+    message("converted pros from tibble to data.frame")
+    pros <- as.data.frame(pros)
+  }
+  
+  if(any(c("tbl", "tbl_df") %in% class(stoi))) {
+    message("converted stoi from tibble to data.frame")
+    stoi <- as.data.frame(stoi)
+  }
+  
 
   if(tex %in% colnames(vars)){
     vars_t <- vars[, c(tex, "unit", "description")]
